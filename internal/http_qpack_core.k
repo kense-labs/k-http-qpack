@@ -1,4 +1,4 @@
-namespace core;
+namespace http_qpack_core;
 import std;
 
 fn compute_base(ric: i64, delta_base: i64, sign: bool) -> i64 {

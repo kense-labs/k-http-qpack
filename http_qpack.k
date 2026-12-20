@@ -1,6 +1,6 @@
 namespace http_qpack;
 import std;
-import .internal.core;
+import .internal.http_qpack_core;
 
 struct QpackTable {
     capacity:        i64 = 256,
@@ -59,7 +59,7 @@ fn decode_table(
     if req_insert_count < 0 || delta_base < 0 || rel_index < 0 {
         return QpackResult { ok: false, rc: 1, .. };
     }
-    let base = core::compute_base(req_insert_count, delta_base, sign);
+    let base = http_qpack_core::compute_base(req_insert_count, delta_base, sign);
     if base < 0 {
         return QpackResult { ok: false, rc: 1, base: base, .. };
     }
@@ -73,7 +73,7 @@ fn decode_table(
     if req_insert_count == 0 {
         return QpackResult { ok: true, rc: 0, base: base, abs_index: -1, blocked: false };
     }
-    let abs_i = core::resolve_abs(base, rel_index, post_base);
+    let abs_i = http_qpack_core::resolve_abs(base, rel_index, post_base);
     if abs_i < tbl.dropped_count || abs_i >= req_insert_count {
         return QpackResult { ok: false, rc: 3, base: base, abs_index: abs_i, .. };
     }
