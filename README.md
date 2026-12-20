@@ -1,6 +1,6 @@
 # k-http-qpack
 
-K0437 · 动态头表 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0437 · 动态头表 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 9204 QPACK 动态头表：插入计数、Base 相对/后置索引解析、阻塞流上限控制及表容量淘汰。
 
@@ -11,7 +11,7 @@ RFC 9204 QPACK 动态头表：插入计数、Base 相对/后置索引解析、�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import http_qpack;`：
 
 ```sh
-k add kense-labs/k-http-qpack --version "^0.1.0"
+k add kense-labs/k-http-qpack --version "^0.1.1"
 k lock
 k audit
 ```
