@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `27621b38a685137fcbd25755387ca5c6777b3017`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `3b1e28b0365d7b0a82896fb8fab12da6479823ff`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为RFC 9204 QPACK 动态头表：插入计数、Base 相对/后置索引解析、阻塞流上限控制及表容量淘汰。
 - [独立判据及枚举](model.k) 生成 96 个观察值，期望为真的有 42 个，为假的有 54 个。
 - 输入边界为Required Insert Count、Delta Base 符号/值、阻塞流额度与相对索引越界组合。
