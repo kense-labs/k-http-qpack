@@ -19,7 +19,7 @@ struct QpackResult {
     blocked:   bool = false,
 }
 
-fn new_table(capacity: i64, max_blocked: i64) -> QpackTable {
+inline fn new_table(capacity: i64, max_blocked: i64) -> QpackTable {
     var cap = capacity;
     if cap < 0 { cap = 0; }
     var mb = max_blocked;
@@ -27,7 +27,7 @@ fn new_table(capacity: i64, max_blocked: i64) -> QpackTable {
     return QpackTable { capacity: cap, max_blocked: mb, .. };
 }
 
-fn qpack_diagnostic(rc: i64) -> const u8[:] {
+inline fn qpack_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_prefix_or_negative_base"; }
     if rc == 2 { return "blocked_stream_limit_exceeded"; }
@@ -35,7 +35,7 @@ fn qpack_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_qpack_error";
 }
 
-fn insert_entry(tbl: QpackTable&, entry_bytes: i64) -> bool {
+inline fn insert_entry(tbl: QpackTable&, entry_bytes: i64) -> bool {
     let sz = 32 + entry_bytes;
     if sz > tbl.capacity { return false; }
     while tbl.used + sz > tbl.capacity && tbl.dropped_count < tbl.insert_count {
@@ -48,7 +48,7 @@ fn insert_entry(tbl: QpackTable&, entry_bytes: i64) -> bool {
     return true;
 }
 
-fn decode_table(
+inline fn decode_table(
     tbl:              QpackTable&,
     req_insert_count: i64,
     delta_base:       i64,
